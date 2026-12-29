@@ -1,304 +1,426 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#2874f0">
-  <title>SHAIK'S STYLE | Online Shopping Store</title>
-  <style>
-    :root {
-      --blue:#2874f0; --blue-dark:#1558c0; --yellow:#ffe500;
-      --ink:#172337; --muted:#687386; --line:#e7eaf0;
-      --bg:#f1f3f6; --white:#fff; --green:#168a4a;
-    }
-    *{box-sizing:border-box;margin:0;padding:0}
-    body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink)}
-    button,input,select{font:inherit}
-    a{color:inherit;text-decoration:none}
-    .topbar{background:var(--blue);color:#fff;position:sticky;top:0;z-index:20;box-shadow:0 2px 8px #0002}
-    .top-inner{max-width:1200px;margin:auto;min-height:64px;padding:10px 16px;display:flex;align-items:center;gap:18px}
-    .logo{min-width:150px;font-size:21px;font-weight:800;letter-spacing:.2px;line-height:1.05}
-    .logo small{display:block;font-size:10px;font-weight:500;color:#e9f1ff;letter-spacing:1.5px;margin-top:4px}
-    .search{display:flex;flex:1;max-width:620px;background:white;border-radius:3px;overflow:hidden;height:40px}
-    .search input{border:0;outline:0;padding:0 14px;flex:1;min-width:0;color:#222}
-    .search button{width:48px;border:0;background:white;color:var(--blue);cursor:pointer;font-size:20px}
-    .top-actions{display:flex;align-items:center;gap:18px;font-size:14px;font-weight:700}
-    .top-actions a:hover{text-decoration:underline}
-    .category-strip{background:#fff;box-shadow:0 2px 5px #0000000c}
-    .category-inner{max-width:1100px;margin:auto;display:flex;justify-content:center;gap:0;overflow:auto}
-    .category-inner button{border:0;background:white;padding:14px 22px;color:#303846;font-weight:700;white-space:nowrap;cursor:pointer;border-bottom:3px solid transparent}
-    .category-inner button:hover,.category-inner button.active{color:var(--blue);border-bottom-color:var(--blue)}
-    .page{max-width:1200px;margin:16px auto;padding:0 12px}
-    .hero{min-height:205px;border-radius:4px;overflow:hidden;background:linear-gradient(100deg,#102c5b 0%,#2874f0 62%,#70a8ff 100%);color:white;display:flex;align-items:center;justify-content:space-between;padding:30px 6%;position:relative}
-    .hero:after{content:"";position:absolute;width:260px;height:260px;border:35px solid #ffffff18;border-radius:50%;right:9%;top:-65px}
-    .hero-copy{position:relative;z-index:1;max-width:540px}
-    .hero-kicker{font-size:12px;letter-spacing:2px;font-weight:700;color:var(--yellow);text-transform:uppercase}
-    .hero h1{font-size:clamp(28px,5vw,44px);margin:9px 0;line-height:1.08}
-    .hero p{color:#e8f0ff;font-size:15px;margin-bottom:18px}
-    .hero a{display:inline-block;background:var(--yellow);color:#172337;font-weight:800;padding:11px 20px;border-radius:3px;font-size:13px}
-    .hero-mark{font-size:clamp(58px,10vw,112px);font-weight:900;color:#ffffffd9;z-index:1;margin-right:8%;letter-spacing:-8px}
-    .info-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}
-    .info{background:#fff;border-radius:4px;padding:13px 16px;display:flex;align-items:center;gap:11px}
-    .info-icon{font-size:23px}
-    .info strong{display:block;font-size:13px}
-    .info span{font-size:11px;color:var(--muted)}
-    .section{background:#fff;margin-top:14px;border-radius:4px;box-shadow:0 1px 3px #0000000b}
-    .section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:17px 18px;border-bottom:1px solid var(--line)}
-    .section-head h2{font-size:19px}
-    .section-head p{font-size:12px;color:var(--muted);margin-top:3px}
-    .sort{border:1px solid var(--line);border-radius:3px;padding:8px;background:#fff;font-size:12px}
-    .products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));}
-    .card{padding:14px 13px 16px;border-right:1px solid #f0f1f4;display:flex;flex-direction:column;min-width:0;transition:box-shadow .18s}
-    .card:hover{box-shadow:0 3px 16px #00000012;z-index:1}
-    .photo{height:220px;display:flex;align-items:center;justify-content:center;background:#f8f9fb;overflow:hidden;border-radius:3px}
-    .photo img{height:100%;width:100%;object-fit:contain;mix-blend-mode:multiply}
-    .tag{font-size:10px;color:#16834b;font-weight:800;text-transform:uppercase;letter-spacing:.6px;margin-top:12px}
-    .card h3{font-size:14px;font-weight:500;line-height:1.4;margin:5px 0 8px;min-height:39px}
-    .price{font-size:19px;font-weight:800;color:#172337}
-    .price-note{font-size:11px;color:var(--muted);margin:2px 0 10px}
-    .size-line{display:flex;align-items:center;gap:7px;font-size:12px;color:#4b5563;margin-top:auto;margin-bottom:10px}
-    .size-line select{border:1px solid #d9dee8;border-radius:3px;padding:6px 7px;background:#fff;flex:1;min-width:0}
-    .order{border:0;border-radius:3px;background:#ff9f00;color:#172337;font-size:12px;font-weight:800;padding:11px 8px;cursor:pointer}
-    .order:hover{background:#f39200}
-    .empty{display:none;grid-column:1/-1;text-align:center;color:var(--muted);padding:35px}
-    .about{padding:20px;font-size:13px;color:#5b6472;line-height:1.7}
-    footer{margin-top:18px;background:#172337;color:#e8edf6;padding:25px 16px;text-align:center;font-size:13px}
-    footer strong{font-size:17px;color:white}
-    footer p{margin-top:6px;color:#b9c4d6}
-    .mobile-bottom{display:none}
-    @media(max-width:850px){
-      .top-inner{gap:12px}.logo{min-width:120px;font-size:18px}
-      .top-actions{gap:10px}.top-actions .hide-small{display:none}
-      .products{grid-template-columns:repeat(3,minmax(0,1fr))}
-      .photo{height:200px}
-    }
-    @media(max-width:600px){
-      .top-inner{display:grid;grid-template-columns:1fr auto;gap:9px;padding:10px 12px}
-      .logo{min-width:0}.top-actions{grid-column:2;grid-row:1}
-      .search{grid-column:1/-1;grid-row:2;max-width:none;width:100%;height:38px}
-      .category-inner{justify-content:flex-start}
-      .category-inner button{padding:12px 16px;font-size:12px}
-      .page{margin:10px auto;padding:0 8px}
-      .hero{min-height:175px;padding:22px 18px}
-      .hero-mark{font-size:58px;margin-right:0;letter-spacing:-5px}
-      .hero p{font-size:12px}
-      .info-row{gap:6px}
-      .info{padding:10px 7px;gap:5px;align-items:flex-start}
-      .info-icon{font-size:17px}
-      .info strong{font-size:10px}
-      .info span{font-size:9px}
-      .section-head{padding:13px}
-      .section-head h2{font-size:16px}
-      .section-head p{font-size:10px}
-      .products{grid-template-columns:repeat(2,minmax(0,1fr))}
-      .card{padding:10px 9px 12px}
-      .photo{height:175px}
-      .card h3{font-size:12px;min-height:35px}
-      .price{font-size:17px}
-      .price-note{font-size:10px}
-      .order{font-size:11px;padding:10px 5px}
-      .about{padding:15px;font-size:12px}
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#2874f0">
+<title>SHAIK'S STYLE | Online Shopping Store</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Syne:wght@800&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+:root{
+--ink:#121116;
+--paper:#f6f3ee;
+--card:#fff;
+--muted:#6f6b75;
+--accent:#ff5b35;
+--line:#e6e1d8;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Manrope,system-ui,sans-serif;background:var(--paper);color:var(--ink)}
+button,input,select{font:inherit}
+a{color:inherit;text-decoration:none}
+
+.topbar{position:sticky;top:0;z-index:20;background:rgba(18,17,22,.95);backdrop-filter:blur(14px);color:#fff}
+.top-inner{max-width:1180px;margin:auto;padding:12px 16px;display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}
+.logo{font:800 20px Syne,Manrope,sans-serif}
+.logo small{display:block;font:500 10px Manrope,sans-serif;letter-spacing:2px;color:#aaa5b3}
+.top-actions{grid-column:2;grid-row:1;display:flex;gap:18px;font-size:13px;font-weight:700}
+.search{grid-column:1/-1;display:flex;background:#ffffff14;border:1px solid #ffffff22;border-radius:99px;height:42px}
+.search input{flex:1;min-width:0;background:none;border:0;outline:0;color:#fff;padding:0 18px;font-size:14px}
+.search button{width:50px;background:none;border:0;color:#fff;font-size:22px;cursor:pointer}
+
+.category-strip{background:var(--paper)}
+.category-inner{max-width:1180px;margin:auto;display:flex;gap:8px;overflow-x:auto;padding:12px 14px;scrollbar-width:none}
+.category-inner button{white-space:nowrap;border:1px solid var(--line);background:#fff;border-radius:99px;padding:9px 17px;font-size:13px;font-weight:700;color:var(--ink);cursor:pointer}
+.category-inner button.active{background:var(--ink);border-color:var(--ink);color:#fff}
+
+.page{max-width:1180px;margin:auto;padding:0 14px}
+.hero{display:grid;background:radial-gradient(circle at 80% 20%,#4a2233,var(--ink) 65%);color:#fff;border-radius:26px;overflow:hidden}
+.hero-copy{padding:36px 24px 24px;animation:rise .8s ease both}
+.hero-kicker{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:#ff9a80;font-weight:700}
+.hero h1{font:800 clamp(38px,8vw,72px)/1 Syne,Manrope,sans-serif;letter-spacing:-1.5px;margin:14px 0}
+.hero p{color:#c9c4d1;line-height:1.6;max-width:420px;margin-bottom:22px}
+.hero a{display:inline-block;background:var(--accent);padding:14px 26px;border-radius:99px;font-weight:800;font-size:14px}
+.hero-photo{margin:0 24px;height:270px;align-self:end;border-radius:180px 180px 0 0;overflow:hidden;background:#d8341f}
+.hero-photo img{width:100%;height:100%;object-fit:cover;animation:zoom 1.6s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}}
+@keyframes zoom{from{transform:scale(1.18)}}
+
+.info-row{display:grid;gap:8px;margin:14px 0 34px}
+.info{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.info-icon{font-size:22px}
+.info strong{display:block;font-size:14px}
+.info span{font-size:12px;color:var(--muted)}
+
+.section-head{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:end;margin-bottom:18px}
+.section-head h2{font:800 26px Syne,Manrope,sans-serif}
+.section-head p{font-size:13px;color:var(--muted)}
+.sort{border:1px solid var(--line);background:#fff;border-radius:99px;padding:9px 14px;font-size:13px}
+
+.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{display:flex;flex-direction:column;min-width:0;background:var(--card);border-radius:20px;padding:8px 8px 10px;transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-6px);box-shadow:0 18px 34px #12111620}
+.photo{aspect-ratio:4/5;overflow:hidden;border-radius:14px;background:#ebe7e0}
+.photo img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover img{transform:scale(1.07)}
+.tag{font-size:10px;letter-spacing:1px;text-transform:uppercase;font-weight:800;color:var(--accent);margin:12px 4px 0}
+.card h3{font-size:14px;line-height:1.35;margin:4px 4px 8px;min-height:38px}
+.price{font-size:19px;font-weight:800;margin:0 4px 10px}
+.size-line{display:flex;align-items:center;gap:6px;font-size:12px;margin:auto 4px 10px;color:var(--muted)}
+.size-line select{flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;background:#fff;padding:7px}
+.order{border:0;border-radius:99px;background:var(--ink);color:#fff;font-size:11px;font-weight:800;padding:12px 4px;cursor:pointer}
+.order:hover{background:#1fa855}
+
+.message{grid-column:1/-1;text-align:center;padding:40px 16px;color:var(--muted);font-size:14px}
+.message.error{color:#b42318}
+.refresh-button{display:block;margin:18px auto 0;border:1px solid var(--line);background:#fff;border-radius:99px;padding:10px 20px;font-weight:700;cursor:pointer}
+
+.about{margin-top:36px;padding:24px;background:#fff;border-radius:20px;font-size:13px;line-height:1.8;color:var(--muted)}
+.about strong{color:var(--ink)}
+footer{margin-top:36px;background:var(--ink);color:#aaa5b3;text-align:center;padding:36px 16px;font-size:13px;line-height:2}
+footer strong{font:800 22px Syne,Manrope,sans-serif;color:#fff}
+
+@media(min-width:760px){
+.top-inner{grid-template-columns:auto 1fr auto;gap:30px}
+.top-actions{grid-column:3}
+.search{grid-column:2;grid-row:1}
+.category-inner{justify-content:center}
+.hero{grid-template-columns:1.2fr 1fr;min-height:460px}
+.hero-copy{padding:60px;align-self:center}
+.hero-photo{height:400px;margin:0 48px 0 0}
+.info-row{grid-template-columns:repeat(3,1fr)}
+.products{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.order{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){
+*{animation:none!important;transition:none!important}
+}
+</style>
 </head>
+
 <body>
-  <header class="topbar">
-    <div class="top-inner">
-      <a class="logo" href="#">SHAIK'S STYLE<small>YOUR EVERYDAY SHOPPING STORE</small></a>
-      <form class="search" id="searchForm">
-        <input id="searchInput" type="search" placeholder="Search for products, brands and more..." aria-label="Search products">
-        <button type="submit" aria-label="Search">⌕</button>
-      </form>
-      <div class="top-actions">
-        <a href="#collection">Products</a>
-        <a class="hide-small" href="#contact">Contact</a>
-      </div>
-    </div>
-  </header>
 
-  <nav class="category-strip" aria-label="Product categories">
-    <div class="category-inner">
-      <button class="active" data-filter="All">All Products</button>
-      <button data-filter="T-Shirts">T-Shirts</button>
-      <button data-filter="Shirts">Shirts</button>
-      <button data-filter="Pants">Pants</button>
-      <button data-filter="Electronics">Electronics</button>
-      <button data-filter="Home & Kitchen">Home &amp; Kitchen</button>
-      <button data-filter="Beauty">Beauty</button>
-      <button data-filter="Footwear">Footwear</button>
-      <button data-filter="Accessories">Accessories</button>
-    </div>
-  </nav>
+<header class="topbar">
+<div class="top-inner">
+<a class="logo" href="#">
+SHAIK'S STYLE
+<small>YOUR EVERYDAY SHOPPING STORE</small>
+</a>
 
-  <main class="page">
-    <section class="hero">
-      <div class="hero-copy">
-        <div class="hero-kicker">Shaik's Style Marketplace</div>
-        <h1>Everything You<br>Need, In One Place.</h1>
-        <p>Explore fashion, electronics, home essentials, beauty, footwear and more.</p>
-        <a href="#collection">EXPLORE COLLECTION</a>
-      </div>
-      <div class="hero-mark" aria-hidden="true">SS</div>
-    </section>
+<form class="search" id="searchForm">
+<input id="searchInput" type="search" placeholder="Search for products, brands and more..." aria-label="Search products">
+<button type="submit" aria-label="Search">⌕</button>
+</form>
 
-    <div class="info-row">
-      <div class="info"><div class="info-icon">🛍️</div><div><strong>Many Categories</strong><span>More products in one store</span></div></div>
-      <div class="info"><div class="info-icon">💬</div><div><strong>WhatsApp Orders</strong><span>Easy direct ordering</span></div></div>
-      <div class="info"><div class="info-icon">📦</div><div><strong>Delivery Details</strong><span>Confirm before ordering</span></div></div>
-    </div>
+<div class="top-actions">
+<a href="#collection">Products</a>
+<a href="#contact">Contact</a>
+</div>
+</div>
+</header>
 
-    <section class="section" id="collection">
-      <div class="section-head">
-        <div><h2>Popular Products</h2><p>Explore products across all categories</p></div>
-        <select class="sort" id="sortSelect" aria-label="Sort products">
-          <option value="default">Sort: Featured</option>
-          <option value="low">Price: Low to High</option>
-          <option value="high">Price: High to Low</option>
-        </select>
-      </div>
+<nav class="category-strip" aria-label="Product categories">
+<div class="category-inner" id="categoryButtons">
+<button class="active" data-filter="All">All Products</button>
+</div>
+</nav>
 
-      <div class="products" id="products">
-        <article class="card" data-name="Classic Cotton White T-Shirt" data-category="T-Shirts" data-price="499">
-          <div class="photo"><img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=700&q=85" alt="Classic white cotton T-shirt" loading="lazy"></div>
-          <span class="tag">Men's T-Shirt</span><h3>Classic Cotton White T-Shirt</h3>
-          <div class="price">₹499</div><div class="price-note">Price shown</div>
-          <label class="size-line">Size <select aria-label="White T-shirt size"><option>S</option><option selected>M</option><option>L</option><option>XL</option></select></label>
-          <button class="order" data-product="Classic Cotton White T-Shirt" data-price="499">ORDER ON WHATSAPP</button>
-        </article>
+<main class="page">
 
-        <article class="card" data-name="Oversized Black T-Shirt" data-category="T-Shirts" data-price="599">
-          <div class="photo"><img src="https://images.unsplash.com/photo-1503341504253-dff4815485f1?auto=format&fit=crop&w=700&q=85" alt="Black T-shirt" loading="lazy"></div>
-          <span class="tag">Men's T-Shirt</span><h3>Oversized Black T-Shirt</h3>
-          <div class="price">₹599</div><div class="price-note">Price shown</div>
-          <label class="size-line">Size <select aria-label="Black T-shirt size"><option>S</option><option selected>M</option><option>L</option><option>XL</option></select></label>
-          <button class="order" data-product="Oversized Black T-Shirt" data-price="599">ORDER ON WHATSAPP</button>
-        </article>
+<section class="hero">
+<div class="hero-copy">
+<div class="hero-kicker">Shaik's Style Marketplace</div>
+<h1>Wear your<br>own style.</h1>
+<p>Explore fashion, electronics, home essentials, beauty, footwear and more.</p>
+<a href="#collection">EXPLORE COLLECTION</a>
+</div>
 
-        <article class="card" data-name="Casual Printed Shirt" data-category="Shirts" data-price="799">
-          <div class="photo"><img src="https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=700&q=85" alt="Casual printed shirt" loading="lazy"></div>
-          <span class="tag">Men's Shirt</span><h3>Casual Printed Shirt</h3>
-          <div class="price">₹799</div><div class="price-note">Price shown</div>
-          <label class="size-line">Size <select aria-label="Printed shirt size"><option>S</option><option selected>M</option><option>L</option><option>XL</option></select></label>
-          <button class="order" data-product="Casual Printed Shirt" data-price="799">ORDER ON WHATSAPP</button>
-        </article>
+<div class="hero-photo">
+<img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85" alt="Red sneaker">
+</div>
+</section>
 
-        <article class="card" data-name="Men's Slim Fit Cargo Pant" data-category="Pants" data-price="999">
-          <div class="photo"><img src="https://images.unsplash.com/photo-1517438476312-10d79c077509?auto=format&fit=crop&w=700&q=85" alt="Men's casual cargo-style pants" loading="lazy"></div>
-          <span class="tag">Men's Pants</span><h3>Men's Slim Fit Cargo Pant</h3>
-          <div class="price">₹999</div><div class="price-note">Price shown</div>
-          <label class="size-line">Waist <select aria-label="Cargo pant waist size"><option>28</option><option selected>30</option><option>32</option><option>34</option></select></label>
-          <button class="order" data-product="Men's Slim Fit Cargo Pant" data-price="999">ORDER ON WHATSAPP</button>
-        </article>
-        <article class="card" data-name="Wireless Bluetooth Headphones" data-category="Electronics" data-price="899">
-          <div class="photo"><img src="https://images.unsplash.com/photo-1505737933251-3b5d4b1f7c3d?auto=format&fit=crop&w=700&q=85" alt="Wireless headphones" loading="lazy"></div>
-          <span class="tag">Electronics</span><h3>Wireless Bluetooth Headphones</h3><div class="price">₹899</div><div class="price-note">Sample listing</div>
-          <label class="size-line">Option <select aria-label="Headphone option"><option>Standard</option></select></label><button class="order" data-product="Wireless Bluetooth Headphones" data-price="899">ORDER ON WHATSAPP</button>
-        </article>
-        <article class="card" data-name="Kitchen Storage Set" data-category="Home & Kitchen" data-price="499">
-          <div class="photo"><img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=700&q=85" alt="Kitchen storage and home items" loading="lazy"></div>
-          <span class="tag">Home &amp; Kitchen</span><h3>Kitchen Storage Set</h3><div class="price">₹499</div><div class="price-note">Sample listing</div>
-          <label class="size-line">Option <select aria-label="Kitchen set option"><option>Standard</option></select></label><button class="order" data-product="Kitchen Storage Set" data-price="499">ORDER ON WHATSAPP</button>
-        </article>
-        <article class="card" data-name="Everyday Skincare Kit" data-category="Beauty" data-price="699">
-          <div class="photo"><img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=700&q=85" alt="Skincare products" loading="lazy"></div>
-          <span class="tag">Beauty</span><h3>Everyday Skincare Kit</h3><div class="price">₹699</div><div class="price-note">Sample listing</div>
-          <label class="size-line">Option <select aria-label="Skincare kit option"><option>Standard</option></select></label><button class="order" data-product="Everyday Skincare Kit" data-price="699">ORDER ON WHATSAPP</button>
-        </article>
-        <article class="card" data-name="Casual Everyday Sneakers" data-category="Footwear" data-price="1199">
-          <div class="photo"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=85" alt="Casual sneakers" loading="lazy"></div>
-          <span class="tag">Footwear</span><h3>Casual Everyday Sneakers</h3><div class="price">₹1,199</div><div class="price-note">Sample listing</div>
-          <label class="size-line">Size <select aria-label="Sneaker size"><option>7</option><option>8</option><option>9</option><option>10</option></select></label><button class="order" data-product="Casual Everyday Sneakers" data-price="1199">ORDER ON WHATSAPP</button>
-        </article>
-        <article class="card" data-name="Classic Everyday Backpack" data-category="Accessories" data-price="799">
-          <div class="photo"><img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=700&q=85" alt="Everyday backpack" loading="lazy"></div>
-          <span class="tag">Accessories</span><h3>Classic Everyday Backpack</h3><div class="price">₹799</div><div class="price-note">Sample listing</div>
-          <label class="size-line">Option <select aria-label="Backpack option"><option>Standard</option></select></label><button class="order" data-product="Classic Everyday Backpack" data-price="799">ORDER ON WHATSAPP</button>
-        </article>
-        <p class="empty" id="empty">No products found. Try a different search or category.</p>
-      </div>
-    </section>
+<div class="info-row">
+<div class="info">
+<div class="info-icon">🛍️</div>
+<div><strong>Many Categories</strong><span>More products in one store</span></div>
+</div>
+<div class="info">
+<div class="info-icon">💬</div>
+<div><strong>WhatsApp Orders</strong><span>Easy direct ordering</span></div>
+</div>
+<div class="info">
+<div class="info-icon">📦</div>
+<div><strong>Delivery Details</strong><span>Confirm before ordering</span></div>
+</div>
+</div>
 
-    <section class="section about">
-      <strong>Welcome to Shaik's Style</strong><br>
-      Shop products from multiple categories in one simple store. Select a product and its available option, then send your order through WhatsApp. We'll confirm availability, final price, delivery charges and payment details with you.
-      <br><br><strong>Note:</strong> These are sample products and sample prices for layout testing. Replace them with real product details before accepting orders.
-    </section>
-  </main>
+<section class="section" id="collection">
+<div class="section-head">
+<div>
+<h2>Popular Products</h2>
+<p>Explore products across all categories</p>
+</div>
 
-  <footer id="contact">
-    <strong>SHAIK'S STYLE</strong>
-    <p>Fashion · Electronics · Home · Beauty · Footwear · More</p>
-    <p>WhatsApp: +91 80747 41040</p>
-    <p>© <span id="year"></span> Shaik's Style. All rights reserved.</p>
-  </footer>
+<select class="sort" id="sortSelect" aria-label="Sort products">
+<option value="default">Sort: Featured</option>
+<option value="low">Price: Low to High</option>
+<option value="high">Price: High to Low</option>
+</select>
+</div>
 
-  <script>
-    // Store WhatsApp number supplied by the shop owner (India country code included).
-    const STORE_WHATSAPP_NUMBER = "918074741040";
+<div class="products" id="products">
+<p class="message">Loading products...</p>
+</div>
 
-    document.getElementById("year").textContent = new Date().getFullYear();
+<button class="refresh-button" id="refreshButton" type="button">Refresh Products</button>
+</section>
 
-    document.querySelectorAll(".order").forEach((button) => {
-      button.addEventListener("click", () => {
-        const card = button.closest(".card");
-        const selectedSize = card.querySelector("select").value;
-        const productName = button.dataset.product;
-        const price = button.dataset.price;
-        const message =
-          "Hello Shaik's Style! I want to order this product:\\n\\n" +
-          "Product: " + productName + "\\n" +
-          "Size: " + selectedSize + "\\n" +
-          "Price: ₹" + price + "\\n\\n" +
-          "Please confirm availability, delivery charges and payment options.";
-        const whatsappUrl = "https://wa.me/" + STORE_WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message);
-        window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+<section class="section about">
+<strong>Welcome to Shaik's Style</strong><br>
+Shop products from multiple categories in one simple store. Select a product and its available option, then send your order through WhatsApp. We'll confirm availability, final price, delivery charges and payment details with you.
+</section>
+
+</main>
+
+<footer id="contact">
+<strong>SHAIK'S STYLE</strong>
+<p>Fashion · Electronics · Home · Beauty · Footwear · More</p>
+<p>WhatsApp: +91 80747 41040</p>
+<p>© <span id="year"></span> Shaik's Style. All rights reserved.</p>
+</footer>
+
+<script>
+const SUPABASE_URL = "https://rqljsgzjczefxmslizku.supabase.co";
+const SUPABASE_KEY = "sb_publishable_ebfpiB5gfMpNuLQDyEqEHQ_sXT9T6Qf";
+const STORE_WHATSAPP_NUMBER = "918074741040";
+
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+const productsBox = document.getElementById("products");
+const searchInput = document.getElementById("searchInput");
+const sortSelect = document.getElementById("sortSelect");
+const categoryBox = document.getElementById("categoryButtons");
+
+let allProducts = [];
+let activeCategory = "All";
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
+}
+
+function safeImageURL(value) {
+  try {
+    const url = new URL(String(value || ""));
+    return url.protocol === "https:" ? url.href : "";
+  } catch {
+    return "";
+  }
+}
+
+function money(value) {
+  return "₹" + Number(value || 0).toLocaleString("en-IN");
+}
+
+function renderCategories() {
+  const categories = [
+    ...new Set(
+      allProducts
+        .map(product => product.category)
+        .filter(Boolean)
+    )
+  ];
+
+  categoryBox.innerHTML =
+    `<button class="active" data-filter="All">All Products</button>` +
+    categories.map(category =>
+      `<button data-filter="${escapeHTML(category)}">${escapeHTML(category)}</button>`
+    ).join("");
+
+  categoryBox.querySelectorAll("button").forEach(button => {
+    button.addEventListener("click", () => {
+      activeCategory = button.dataset.filter;
+
+      categoryBox.querySelectorAll("button").forEach(item => {
+        item.classList.toggle("active", item === button);
       });
-    });
 
-    const searchInput = document.getElementById("searchInput");
-    const categoryButtons = document.querySelectorAll("[data-filter]");
-    const sortSelect = document.getElementById("sortSelect");
-    const productsBox = document.getElementById("products");
-    const cards = Array.from(document.querySelectorAll(".card"));
-    const emptyMessage = document.getElementById("empty");
-    let activeCategory = "All";
-
-    function updateProducts() {
-      const query = searchInput.value.trim().toLowerCase();
-      let visibleCount = 0;
-      cards.forEach(card => {
-        const nameMatch = card.dataset.name.toLowerCase().includes(query) || card.dataset.category.toLowerCase().includes(query);
-        const categoryMatch = activeCategory === "All" || card.dataset.category === activeCategory;
-        const visible = nameMatch && categoryMatch;
-        card.style.display = visible ? "flex" : "none";
-        if (visible) visibleCount++;
-      });
-      emptyMessage.style.display = visibleCount ? "none" : "block";
-      const visibleCards = cards.filter(card => card.style.display !== "none");
-      if (sortSelect.value !== "default") {
-        visibleCards.sort((a,b) => sortSelect.value === "low"
-          ? Number(a.dataset.price) - Number(b.dataset.price)
-          : Number(b.dataset.price) - Number(a.dataset.price));
-        visibleCards.forEach(card => productsBox.insertBefore(card, emptyMessage));
-      } else {
-        cards.forEach(card => productsBox.insertBefore(card, emptyMessage));
-      }
-    }
-
-    categoryButtons.forEach(button => {
-      button.addEventListener("click", () => {
-        activeCategory = button.dataset.filter;
-        categoryButtons.forEach(item => item.classList.toggle("active", item === button));
-        updateProducts();
-      });
+      renderProducts();
     });
-    searchInput.addEventListener("input", updateProducts);
-    sortSelect.addEventListener("change", updateProducts);
-    document.getElementById("searchForm").addEventListener("submit", event => {
-      event.preventDefault();
-      updateProducts();
-      document.getElementById("collection").scrollIntoView({behavior:"smooth"});
-    });
-  </script>
+  });
+}
+
+function renderProducts() {
+  const query = searchInput.value.trim().toLowerCase();
+
+  let filtered = allProducts.filter(product => {
+    const name = String(product.name || "").toLowerCase();
+    const category = String(product.category || "").toLowerCase();
+    const description = String(product.description || "").toLowerCase();
+
+    const matchesSearch =
+      name.includes(query) ||
+      category.includes(query) ||
+      description.includes(query);
+
+    const matchesCategory =
+      activeCategory === "All" ||
+      product.category === activeCategory;
+
+    return matchesSearch && matchesCategory;
+  });
+
+  if (sortSelect.value === "low") {
+    filtered.sort((a, b) => Number(a.price) - Number(b.price));
+  } else if (sortSelect.value === "high") {
+    filtered.sort((a, b) => Number(b.price) - Number(a.price));
+  }
+
+  if (!filtered.length) {
+    productsBox.innerHTML =
+      `<p class="message">No products found. Try another search or category.</p>`;
+    return;
+  }
+
+  productsBox.innerHTML = filtered.map(product => {
+    const sizes = Array.isArray(product.sizes) && product.sizes.length
+      ? product.sizes
+      : ["Standard"];
+
+    const image = safeImageURL(product.image_url) ||
+      "https://placehold.co/600x750?text=No+Photo";
+
+    const name = escapeHTML(product.name);
+    const category = escapeHTML(product.category || "Other");
+    const description = escapeHTML(product.description || "");
+    const price = Number(product.price || 0);
+
+    return `
+      <article class="card">
+        <div class="photo">
+          <img
+            src="${image}"
+            alt="${name}"
+            loading="lazy"
+            onerror="this.onerror=null;this.src='https://placehold.co/600x750?text=No+Photo'"
+          >
+        </div>
+
+        <span class="tag">${category}</span>
+        <h3>${name}</h3>
+        <div class="price">${money(price)}</div>
+
+        ${description
+          ? `<p style="font-size:12px;color:#6f6b75;margin:0 4px 10px">${description}</p>`
+          : ""}
+
+        <label class="size-line">
+          Size / Option
+          <select aria-label="Choose size">
+            ${sizes.map(size =>
+              `<option value="${escapeHTML(size)}">${escapeHTML(size)}</option>`
+            ).join("")}
+          </select>
+        </label>
+
+        <button class="order" type="button"
+          data-name="${name}"
+          data-price="${price}">
+          ORDER ON WHATSAPP
+        </button>
+      </article>
+    `;
+  }).join("");
+}
+
+async function loadProducts() {
+  productsBox.innerHTML =
+    `<p class="message">Loading products...</p>`;
+
+  const { data, error } = await db
+    .from("products")
+    .select("id,name,price,category,availability,sizes,description,image_url,created_at")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    console.error("Supabase error:", error);
+
+    productsBox.innerHTML =
+      `<p class="message error">
+        Products could not be loaded. Please check the database access policy.
+      </p>`;
+
+    return;
+  }
+
+  allProducts = data || [];
+
+  renderCategories();
+  renderProducts();
+}
+
+productsBox.addEventListener("click", event => {
+  const button = event.target.closest(".order");
+  if (!button) return;
+
+  const card = button.closest(".card");
+  const selectedSize = card.querySelector("select").value;
+
+  const productName = button.dataset.name;
+  const price = button.dataset.price;
+
+  const message =
+    "Hello Shaik's Style! I want to order this product:\n\n" +
+    "Product: " + productName + "\n" +
+    "Size / Option: " + selectedSize + "\n" +
+    "Price: ₹" + price + "\n\n" +
+    "Please confirm availability, delivery charges and payment options.";
+
+  const whatsappUrl =
+    "https://wa.me/" + STORE_WHATSAPP_NUMBER +
+    "?text=" + encodeURIComponent(message);
+
+  window.open(
+    whatsappUrl,
+    "_blank",
+    "noopener,noreferrer"
+  );
+});
+
+searchInput.addEventListener("input", renderProducts);
+sortSelect.addEventListener("change", renderProducts);
+
+document.getElementById("searchForm").addEventListener("submit", event => {
+  event.preventDefault();
+  renderProducts();
+
+  document.getElementById("collection").scrollIntoView({
+    behavior: "smooth"
+  });
+});
+
+document.getElementById("refreshButton").addEventListener("click", loadProducts);
+
+loadProducts();
+</script>
+
 </body>
 </html>
